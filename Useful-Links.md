@@ -1,4 +1,25 @@
 
+## GraphDB
+* http://graphdb.ontotext.com/documentation/free/loading-data.html
+* https://medium.com/wallscope/comparing-linked-data-triplestores-ebfac8c3ad4f
+
+## ShEx tools
+
+* https://github.com/hsolbrig/PyShEx
+* https://github.com/hsolbrig/sparql_slurper
+* http://shex.io/
+
+## FHIR tools
+
+* https://github.com/hot-fhir/fhir-owl
+
+## HPO
+
+* https://github.com/TheJacksonLaboratory/loinc2hpoAnnotation
+* https://www.nature.com/articles/s41746-019-0110-4
+* https://phewascatalog.org/
+
+## Specifications
 
 * RDF for Semantic Interoperability https://wiki.hl7.org/index.php?title=RDF_for_Semantic_Interoperability
 * FHIR RDF Specification http://w3c.github.io/hcls-fhir-rdf/spec/
@@ -6,5 +27,10 @@
 * FHIR ShEx JBI paper and supplemental material: 
   * https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5502481/#SD1
   * https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5502481/bin/NIHMS855093-supplement.docx
-* HCLS FHIE RDF Issue List: https://github.com/w3c/hcls-fhir-rdf/issues
+* HCLS FHIR RDF Issue List: https://github.com/w3c/hcls-fhir-rdf/issues
 * Shape Expressions Community Group https://www.w3.org/community/shex/
+
+## Others
+
+* https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal
+* https://skr3.nlm.nih.gov/SemMed/index.html
