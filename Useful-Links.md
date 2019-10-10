@@ -12,6 +12,7 @@
 ## FHIR tools
 
 * https://github.com/hot-fhir/fhir-owl
+* https://github.com/fhircat/hapi-fhir/blob/master/hapi-fhir-base/src/main/java/ca/uhn/fhir/parser/RDFParser.java
 
 ## HPO
 
