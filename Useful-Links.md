@@ -13,6 +13,10 @@
 
 * https://github.com/hot-fhir/fhir-owl
 * https://github.com/fhircat/hapi-fhir/blob/master/hapi-fhir-base/src/main/java/ca/uhn/fhir/parser/RDFParser.java
+* https://github.com/HL7/fhir/blob/master/tools/java/org.hl7.fhir.tools.core/src/org/hl7/fhir/definitions/generators/specification/FhirTurtleGenerator.java
+
+## CQL tools
+* https://cds.ahrq.gov/authoring/
 
 ## HPO
 
