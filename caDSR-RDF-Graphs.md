@@ -2,7 +2,7 @@
 
 ## Data Elements having object class defined in BRIDG model
 
-### SPARQL Query
+### SPARQL Query Group by Label
 
 ```sparql
 
@@ -108,5 +108,64 @@ Study Activity	1
 Study Site Personnel	1
 Title	1
 Treating Site	1
+
+```
+### SPARQL Query Group by Semantic Type
+
+```sparql
+
+PREFIX isomdr: <http://www.iso.org/11179/MDR#>
+PREFIX cmdr: <http://cbiit.nci.nih.gov/caDSR#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ncit: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+select distinct ?semantic_type (count(?semantic_type) as ?count) where { 
+
+    ?DE isomdr:Object_Class ?object_class .
+    ?object_class cmdr:main_concept ?concept .
+    ?concept ncit:A8 ncit:C159501 .
+    ?concept ncit:P106 ?semantic_type .
+    ?concept rdfs:label ?label .
+ 
+
+} group by ?semantic_type order by DESC(?count)
+
+```
+
+
+### Results
+
+```csv
+?semantic_type	?count
+Human	1461
+Activity	1224
+Finding	997
+Intellectual Product	721
+Body Substance	400
+Professional or Occupational Group	332
+Conceptual Entity	204
+Substance	176
+Health Care Activity	166
+Spatial Concept	114
+Pharmacologic Substance	90
+Medical Device	89
+Health Care Related Organization	87
+Quantitative Concept	79
+Entity	66
+Idea or Concept	66
+Organization	58
+Organism	50
+Manufactured Object	45
+Functional Concept	43
+Organism Attribute	43
+Classification	36
+Temporal Concept	21
+Research Activity	20
+Qualitative Concept	15
+Occupational Activity	7
+Animal	6
+Governmental or Regulatory Activity	4
+Food	2
+
+
 
 ```
