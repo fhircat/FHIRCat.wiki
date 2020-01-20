@@ -25,6 +25,8 @@ select distinct ?label (count(?label) as ?count) where {
 
 ### Results
 
+```csv
+
 ?label	?count
 Person	1453
 Activity	1207
@@ -107,3 +109,4 @@ Study Site Personnel	1
 Title	1
 Treating Site	1
 
+```
