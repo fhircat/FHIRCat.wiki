@@ -2,6 +2,7 @@
 ## GraphDB
 * http://graphdb.ontotext.com/documentation/free/loading-data.html
 * https://medium.com/wallscope/comparing-linked-data-triplestores-ebfac8c3ad4f
+* https://stackoverflow.com/questions/58454440/visual-graph-showing-blank-nodes
 
 ## ShEx tools
 
