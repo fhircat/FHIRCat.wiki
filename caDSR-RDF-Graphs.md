@@ -15,8 +15,10 @@ CONSTRUCT {
 
 
 ```
+![Object_Class_Main_Cocnept](https://raw.githubusercontent.com/fhircat/FHIRCat/master/images/Object_Class_Main_Concept.png)
 
-## Display Object Class Main Concept
+
+## Display Permitted Value Main Concept
 
 ```sparql
 PREFIX isomdr: <http://www.iso.org/11179/MDR#>
