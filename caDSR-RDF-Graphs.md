@@ -40,8 +40,13 @@ construct {
 
 
 ```
+![Permitted_Value_Main_Concept](https://raw.githubusercontent.com/fhircat/FHIRCat/master/images/Permitted_Value_Main_Concept.png)
+
 
 ## Data Elements having object class defined in BRIDG model
+
+![BRIDG Terminology](https://raw.githubusercontent.com/fhircat/FHIRCat/master/images/BRIDG_Terminology.png)
+
 
 ### SPARQL Query Group by Label
 
