@@ -1,4 +1,43 @@
+## Display Object Class Main Concept
 
+```sparql
+PREFIX cmdr: <http://cbiit.nci.nih.gov/caDSR#>
+PREFIX isomdr: <http://www.iso.org/11179/MDR#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+CONSTRUCT {
+  ?DE isomdr:Object_Class_Main_Concept ?main_concept . 
+} WHERE {
+	?DE isomdr:Object_Class ?object_class .
+    ?object_class cmdr:main_concept ?main_concept .
+  
+} LIMIT 100
+
+
+```
+
+## Display Object Class Main Concept
+
+```sparql
+PREFIX isomdr: <http://www.iso.org/11179/MDR#>
+PREFIX cmdr: <http://cbiit.nci.nih.gov/caDSR#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX ncit: <http://ncicb.nci.nih.gov/xml/owl/EVS/Thesaurus.owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+construct {
+    ?DE isomdr:permitted_value_main_concept ?main_concept .
+} where { 
+        ?DE isomdr:permitted_value ?permitted_value .
+        ?permitted_value cmdr:has_concept ?concept .
+        ?concept cmdr:main_concept ?main_concept .
+        ?main_concept rdfs:label ?label .
+
+
+
+} limit 100 
+
+
+```
 
 ## Data Elements having object class defined in BRIDG model
 
