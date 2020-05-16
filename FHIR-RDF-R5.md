@@ -1,4 +1,6 @@
 
+## FHIR RDF Example - Observation Instances
+
 ```rdf
 <http://hl7.org/fhir/Observation/a1fd65c1-a001-45d4-a08b-e6d29d726ba2>
         a                               fhir:Observation ;
@@ -31,5 +33,73 @@
 
 <http://snomed.info/sct/260385009>
         rdfs:label  "Negative (qualifier value)" .
+
+```
+
+
+## CONSTRUCT SPARQL Query - Observation
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX j2r: <http://hl7.org/fhir/#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT {
+    ?uri rdf:type fhir:Observation .
+    ?uri fhir:Resource.id ?uri .
+    ?uri fhir:Observation.status ?status .
+    ?uri fhir:Observation.subject ?patienturi .
+    ?uri fhir:Observation.code ?codeuri .
+    ?codeuri rdfs:label ?codingdisplay .
+    
+    ?uri fhir:Observation.valueQuantity [
+         fhir:Quantity.code ?valuecode ;
+         fhir:Quantity.system ?valuesystem ;
+         fhir:Quantity.unit ?valueunit ;
+         fhir:Quantity.value ?valuevalue ;    
+    ] .
+    
+    ?uri fhir:Observation.valueCodeableConcept ?valuecodeuri .
+    ?valuecodeuri rdfs:label ?valuecodingdisplay .
+      
+    
+}
+{
+    ?entry j2r:resource ?resource .  
+    ?resource j2r:resourceType "Observation" .
+    ?resource j2r:id ?id .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Observation/", ?id )) AS ?uri) .
+    ?resource j2r:status ?status .
+    ?resource j2r:subject ?subject .
+    ?subject j2r:reference ?reference .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Patient/", SUBSTR(?reference, 10) )) AS ?patienturi) .
+    ?resource j2r:code ?code .
+    ?code j2r:coding ?coding .
+    ?coding j2r:code ?codingcode .
+    ?coding j2r:display ?codingdisplay .
+    ?coding j2r:system ?codingsystem .
+    BIND(URI(CONCAT(?codingsystem, "/", ?codingcode )) AS ?codeuri) .
+    OPTIONAL {
+        
+        ?resource j2r:valueQuantity ?valuequantity .
+        ?valuequantity j2r:code ?valuecode .
+        ?valuequantity j2r:system ?valuesystem .
+        ?valuequantity j2r:unit ?valueunit .
+        ?valuequantity j2r:value ?valuevalue .
+       
+    }
+    OPTIONAL {
+        
+        ?resource j2r:valueCodeableConcept ?valueconcept .
+        ?valueconcept j2r:coding ?valuecoding .
+        ?valuecoding j2r:code ?valuecodingcode .
+        ?valuecoding j2r:system ?valuecodingsystem .
+        ?valuecoding j2r:display ?valuecodingdisplay .
+       BIND(URI(CONCAT(?valuecodingsystem, "/", ?valuecodingcode )) AS ?valuecodeuri) .
+       
+    }
+}
+
+
 
 ```
