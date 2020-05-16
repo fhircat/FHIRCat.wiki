@@ -1,3 +1,23 @@
+## FHIR RDF Example - Patient Instance 
+
+```rdf
+@prefix fhir: <http://hl7.org/fhir/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://hl7.org/fhir/Patient/a770f579-5745-4402-be2a-69c321d0f444> a fhir:Patient;
+  fhir:Patient.birthDate "2003-03-13";
+  fhir:Patient.gender "male";
+  fhir:Patient.maritalStatus <http://terminology.hl7.org/CodeSystem/v3-MaritalStatus/S>;
+  fhir:Resource.id <http://hl7.org/fhir/Patient/a770f579-5745-4402-be2a-69c321d0f444> .
+
+<http://terminology.hl7.org/CodeSystem/v3-MaritalStatus/S> rdfs:label "Never Married" .
+
+
+```
+
+
 ## FHIR RDF Example - Condition Instance
 
 
@@ -212,6 +232,51 @@ CONSTRUCT {
        BIND(URI(CONCAT(?valuecodingsystem, "/", ?valuecodingcode )) AS ?valuecodeuri) .
        
     }    
+}
+
+
+```
+
+
+## CONSTRUCT SPARQL Query - Patient
+
+```sparql
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX j2r: <http://hl7.org/fhir/#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT {
+    ?uri rdf:type fhir:Patient .
+    ?uri fhir:Resource.id ?uri .
+    ?uri fhir:Patient.gender ?gender .
+    ?uri fhir:Patient.birthDate ?birthdate .
+    
+    ?uri fhir:Patient.maritalStatus ?codeuri .
+    ?codeuri rdfs:label ?codingdisplay .
+    
+   
+    
+}
+{
+    ?entry j2r:resource ?resource .  
+    ?resource j2r:resourceType "Patient" .
+    ?resource j2r:id ?id .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Patient/", ?id )) AS ?uri) .
+
+    ?resource j2r:gender ?gender .
+    ?resource j2r:birthDate ?birthdate .
+   
+
+
+    ?resource j2r:maritalStatus ?code .
+    ?code j2r:coding ?coding .
+    ?coding j2r:code ?codingcode .
+    ?coding j2r:display ?codingdisplay .
+    ?coding j2r:system ?codingsystem .
+    BIND(URI(CONCAT(?codingsystem, "/", ?codingcode )) AS ?codeuri) .    
+    
+ 
 }
 
 
