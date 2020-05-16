@@ -115,3 +115,77 @@ CONSTRUCT {
 
 
 ```
+
+## CONSTRUCT SPARQL Query - Condition
+
+```sparql
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX j2r: <http://hl7.org/fhir/#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+CONSTRUCT {
+    ?uri rdf:type fhir:Condition .
+    ?uri fhir:Resource.id ?uri .
+    ?uri fhir:Condition.clinicalStatus ?cstatusuri .
+    ?cstatusuri rdfs:label ?cstatusdisplay .
+    ?uri fhir:Condition.subject ?patienturi .
+    ?uri fhir:Condition.encounter ?encounteruri .
+    ?uri fhir:Condition.code ?codeuri .
+    ?codeuri rdfs:label ?codingdisplay .
+    
+    ?uri fhir:Condition.onsetDateTime ?onsetdatetime .
+    
+    ?uri fhir:Condition.verificationStatus ?valuecodeuri .
+    ?valuecodeuri rdfs:label ?valuecodingdisplay .
+    
+    
+}
+{
+    ?entry j2r:resource ?resource .  
+    ?resource j2r:resourceType "Condition" .
+    ?resource j2r:id ?id .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Condition/", ?id )) AS ?uri) .
+    ?resource j2r:clinicalStatus ?clinicalstatus .
+    ?clinicalstatus j2r:coding ?cstatuscoding .
+    ?cstatuscoding j2r:code ?cstatuscode .
+    ?cstatuscoding j2r:system ?cstatussystem .
+    ?cstatuscoding j2r:display ?cstatusdisplay .
+    BIND(URI(CONCAT(?cstatussystem, "/", ?cstatuscode )) AS ?cstatusuri) .
+    
+   
+    ?resource j2r:subject ?subject .
+    ?subject j2r:reference ?reference .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Patient/", SUBSTR(?reference, 10) )) AS ?patienturi) .
+    ?resource j2r:encounter ?encounter .
+    ?encounter j2r:reference ?refencounter .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Encounter/", SUBSTR(?refencounter, 10) )) AS ?encounteruri) .
+
+     ?resource j2r:code ?code .
+    ?code j2r:coding ?coding .
+    ?coding j2r:code ?codingcode .
+    ?coding j2r:display ?codingdisplay .
+    ?coding j2r:system ?codingsystem .
+    BIND(URI(CONCAT(?codingsystem, "/", ?codingcode )) AS ?codeuri) .
+    
+    OPTIONAL {
+    
+    	?resource j2r:onsetDateTime ?onsetdatetime .
+        
+    }
+    
+    OPTIONAL {
+        
+        ?resource j2r:verificationStatus ?valueconcept .
+        ?valueconcept j2r:coding ?valuecoding .
+        ?valuecoding j2r:code ?valuecodingcode .
+        ?valuecoding j2r:system ?valuecodingsystem .
+        ?valuecoding j2r:display ?valuecodingdisplay .
+       BIND(URI(CONCAT(?valuecodingsystem, "/", ?valuecodingcode )) AS ?valuecodeuri) .
+       
+    }    
+
+}
+
+
+```
