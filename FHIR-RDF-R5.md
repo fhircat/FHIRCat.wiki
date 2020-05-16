@@ -1,7 +1,8 @@
 ## FHIR RDF Example - Condition Instance
 
 
-``rdf
+```rdf
+
 <http://hl7.org/fhir/Condition/bd47ed16-570d-4f71-bdc8-5d28620892e8>
         a                              fhir:Condition ;
         fhir:Condition.clinicalStatus  <http://terminology.hl7.org/CodeSystem/condition-clinical/resolved> ;
