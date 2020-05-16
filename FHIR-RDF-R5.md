@@ -40,6 +40,7 @@
 ## CONSTRUCT SPARQL Query - Observation
 
 ```sparql
+
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX fhir: <http://hl7.org/fhir/>
 PREFIX j2r: <http://hl7.org/fhir/#>
@@ -49,6 +50,7 @@ CONSTRUCT {
     ?uri fhir:Resource.id ?uri .
     ?uri fhir:Observation.status ?status .
     ?uri fhir:Observation.subject ?patienturi .
+    ?uri fhir:Observation.encounter ?encounteruri .
     ?uri fhir:Observation.code ?codeuri .
     ?codeuri rdfs:label ?codingdisplay .
     
@@ -73,6 +75,11 @@ CONSTRUCT {
     ?resource j2r:subject ?subject .
     ?subject j2r:reference ?reference .
     BIND(URI(CONCAT("http://hl7.org/fhir/Patient/", SUBSTR(?reference, 10) )) AS ?patienturi) .
+    ?resource j2r:encounter ?encounter .
+    ?encounter j2r:reference ?refencounter .
+    BIND(URI(CONCAT("http://hl7.org/fhir/Encounter/", SUBSTR(?refencounter, 10) )) AS ?encounteruri) .
+
+    
     ?resource j2r:code ?code .
     ?code j2r:coding ?coding .
     ?coding j2r:code ?codingcode .
