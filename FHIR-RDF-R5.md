@@ -1,5 +1,32 @@
+## FHIR RDF Example - Condition Instance
 
-## FHIR RDF Example - Observation Instances
+
+``rdf
+<http://hl7.org/fhir/Condition/bd47ed16-570d-4f71-bdc8-5d28620892e8>
+        a                              fhir:Condition ;
+        fhir:Condition.clinicalStatus  <http://terminology.hl7.org/CodeSystem/condition-clinical/resolved> ;
+        fhir:Condition.code            <http://snomed.info/sct/840539006> ;
+        fhir:Condition.encounter       <http://hl7.org/fhir/Encounter/8da5e652-c49b-4506-9f5f-2e754d963f55> ;
+        fhir:Condition.onsetDateTime   "2020-03-07T15:17:32-06:00" ;
+        fhir:Condition.subject         <http://hl7.org/fhir/Patient/a770f579-5745-4402-be2a-69c321d0f444> ;
+        fhir:Condition.verificationStatus
+                <http://terminology.hl7.org/CodeSystem/condition-ver-status/confirmed> ;
+        fhir:Resource.id               <http://hl7.org/fhir/Condition/bd47ed16-570d-4f71-bdc8-5d28620892e8> .
+
+<http://snomed.info/sct/840539006>
+        rdfs:label  "COVID-19" .
+
+<http://terminology.hl7.org/CodeSystem/condition-ver-status/confirmed>
+        rdfs:label  "confirmed" .
+
+<http://terminology.hl7.org/CodeSystem/condition-clinical/resolved>
+        rdfs:label  "resolved" .
+
+```
+
+
+
+## FHIR RDF Example - Observation Instance
 
 ```rdf
 <http://hl7.org/fhir/Observation/a1fd65c1-a001-45d4-a08b-e6d29d726ba2>
@@ -128,7 +155,9 @@ CONSTRUCT {
     ?uri rdf:type fhir:Condition .
     ?uri fhir:Resource.id ?uri .
     ?uri fhir:Condition.clinicalStatus ?cstatusuri .
-    ?cstatusuri rdfs:label ?cstatusdisplay .
+    ?cstatusuri rdfs:label ?cstatuscode .
+    
+    
     ?uri fhir:Condition.subject ?patienturi .
     ?uri fhir:Condition.encounter ?encounteruri .
     ?uri fhir:Condition.code ?codeuri .
@@ -137,7 +166,7 @@ CONSTRUCT {
     ?uri fhir:Condition.onsetDateTime ?onsetdatetime .
     
     ?uri fhir:Condition.verificationStatus ?valuecodeuri .
-    ?valuecodeuri rdfs:label ?valuecodingdisplay .
+    ?valuecodeuri rdfs:label ?valuecodingcode .
     
     
 }
@@ -146,13 +175,12 @@ CONSTRUCT {
     ?resource j2r:resourceType "Condition" .
     ?resource j2r:id ?id .
     BIND(URI(CONCAT("http://hl7.org/fhir/Condition/", ?id )) AS ?uri) .
+
     ?resource j2r:clinicalStatus ?clinicalstatus .
     ?clinicalstatus j2r:coding ?cstatuscoding .
     ?cstatuscoding j2r:code ?cstatuscode .
     ?cstatuscoding j2r:system ?cstatussystem .
-    ?cstatuscoding j2r:display ?cstatusdisplay .
     BIND(URI(CONCAT(?cstatussystem, "/", ?cstatuscode )) AS ?cstatusuri) .
-    
    
     ?resource j2r:subject ?subject .
     ?subject j2r:reference ?reference .
@@ -161,12 +189,12 @@ CONSTRUCT {
     ?encounter j2r:reference ?refencounter .
     BIND(URI(CONCAT("http://hl7.org/fhir/Encounter/", SUBSTR(?refencounter, 10) )) AS ?encounteruri) .
 
-     ?resource j2r:code ?code .
+    ?resource j2r:code ?code .
     ?code j2r:coding ?coding .
     ?coding j2r:code ?codingcode .
     ?coding j2r:display ?codingdisplay .
     ?coding j2r:system ?codingsystem .
-    BIND(URI(CONCAT(?codingsystem, "/", ?codingcode )) AS ?codeuri) .
+    BIND(URI(CONCAT(?codingsystem, "/", ?codingcode )) AS ?codeuri) .    
     
     OPTIONAL {
     
@@ -180,11 +208,9 @@ CONSTRUCT {
         ?valueconcept j2r:coding ?valuecoding .
         ?valuecoding j2r:code ?valuecodingcode .
         ?valuecoding j2r:system ?valuecodingsystem .
-        ?valuecoding j2r:display ?valuecodingdisplay .
        BIND(URI(CONCAT(?valuecodingsystem, "/", ?valuecodingcode )) AS ?valuecodeuri) .
        
     }    
-
 }
 
 
