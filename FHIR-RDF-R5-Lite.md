@@ -281,3 +281,8 @@ CONSTRUCT {
 
 
 ```
+
+## Notes
+
+* git clone -b opencv-2.4 --single-branch https://github.com/Itseez/opencv.git
+* https://github.com/synthetichealth/synthea/pull/683
