@@ -93,3 +93,5 @@ SELECT DISTINCT ?labtest ?displayvalue ?effectiveDateTime ?status where {
 * https://github.com/GregorBoyd/ShinySparql
 * https://daattali.com/shiny/timevis-demo/
 * https://github.com/daattali/timevis/tree/master/inst/example
+* https://shiny.rstudio.com/gallery/dog-medical-history.html
+* https://github.com/jennaallen/dog_days
