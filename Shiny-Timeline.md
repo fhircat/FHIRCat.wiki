@@ -65,6 +65,30 @@ SELECT DISTINCT ?medicationReq ?medicationdisplayvalue ?effectiveDateTime ?statu
 
 ```
 
+## Timestamp in Observation
+
+```sparql
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?labtest ?displayvalue ?effectiveDateTime ?status where {
+    ?labtest a fhir:Observation .
+    ?labtest fhir:Observation.code [ fhir:CodeableConcept.coding  [
+        fhir:Coding.display [ 
+        fhir:value ?displayvalue ]]].
+    ?labtest fhir:Observation.effectiveDateTime [
+        fhir:value ?effectiveDateTime ].
+    ?labtest fhir:Observation.status [
+        fhir:value ?status
+    ] .
+
+    
+}
+
+
+
+```
+
 ## Useful Links
 * https://github.com/GregorBoyd/ShinySparql
 * https://daattali.com/shiny/timevis-demo/
