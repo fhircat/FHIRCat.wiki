@@ -1,0 +1,27 @@
+
+
+## Timestamps in Condition
+
+```sparql
+
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX fhir: <http://hl7.org/fhir/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?condition ?conditiondisplayvalue ?onsetDateTime ?abatementDateTime where {
+    ?condition a fhir:Condition .
+    ?condition fhir:Condition.code [ fhir:CodeableConcept.coding  [
+        fhir:Coding.display [ 
+        fhir:value ?conditiondisplayvalue ]]].
+    ?condition fhir:Condition.abatementDateTime [
+        fhir:value ?abatementDateTime ].
+    ?condition fhir:Condition.onsetDateTime [
+        fhir:value ?onsetDateTime ] .
+    
+}
+
+```
+
+## Useful Links
+* https://github.com/GregorBoyd/ShinySparql
+* https://daattali.com/shiny/timevis-demo/
+* https://github.com/daattali/timevis/tree/master/inst/example
