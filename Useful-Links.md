@@ -36,6 +36,12 @@
 * HCLS FHIR RDF Issue List: https://github.com/w3c/hcls-fhir-rdf/issues
 * Shape Expressions Community Group https://www.w3.org/community/shex/
 
+## GitHub Actions
+* https://www.edwardthomson.com/blog/github_actions_29_creating_an_action.html
+* https://github.com/ethomson/mona-action/blob/master/action.yml
+* https://octodex.github.com/
+* https://help.github.com/en/actions/creating-actions/creating-a-javascript-action
+
 ## Others
 
 * https://docs.microsoft.com/en-us/azure/virtual-machines/linux/attach-disk-portal
