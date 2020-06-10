@@ -18,6 +18,8 @@
 
 ## CQL tools
 * https://cds.ahrq.gov/authoring/
+* https://gitlab2.informatik.uni-wuerzburg.de/gef18bg/fhir_neo4j_indexer
+* https://gitlab2.informatik.uni-wuerzburg.de/gef18bg/cdw_querymapper
 
 ## HPO
 
