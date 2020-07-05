@@ -1,5 +1,5 @@
 
-##RDF*/SPARQL*/OWL*
+## RDF*/SPARQL*/OWL*
 * https://blog.liu.se/olafhartig/2019/01/10/position-statement-rdf-star-and-sparql-star/
 * https://arxiv.org/pdf/1406.3399.pdf
 * https://github.com/RDFstar/RDFstarTools
