@@ -1,4 +1,12 @@
 
+##RDF*/SPARQL*/OWL*
+* https://blog.liu.se/olafhartig/2019/01/10/position-statement-rdf-star-and-sparql-star/
+* https://arxiv.org/pdf/1406.3399.pdf
+* https://github.com/RDFstar/RDFstarTools
+* https://rdf4j.org/documentation/programming/rdfstar/
+* https://douroucouli.wordpress.com/2019/07/11/proposed-strategy-for-semantics-in-rdf-and-property-graphs/
+* https://github.com/cmungall/owlstar
+
 ## GraphDB
 * http://graphdb.ontotext.com/documentation/free/loading-data.html
 * https://medium.com/wallscope/comparing-linked-data-triplestores-ebfac8c3ad4f
