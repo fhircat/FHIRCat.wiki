@@ -12,6 +12,10 @@
 * https://douroucouli.wordpress.com/2019/07/11/proposed-strategy-for-semantics-in-rdf-and-property-graphs/
 * https://github.com/cmungall/owlstar
 
+## Singleton Property and PaCE
+* https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4350149/#R11
+* https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4303908/
+
 ## GraphDB
 * http://graphdb.ontotext.com/documentation/free/loading-data.html
 * https://medium.com/wallscope/comparing-linked-data-triplestores-ebfac8c3ad4f
