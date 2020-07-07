@@ -64,7 +64,7 @@
 
 PREFIX fhir: <http://hl7.org/fhir/>
 
-sSELECT * WHERE {
+SELECT * WHERE {
 
 <<?s fhir:Observation.code ?o>> fhir:Coding.display ?display .
 
@@ -81,6 +81,842 @@ SELECT * WHERE {
  ?ms fhir:Coding.display ?display .
 
 } LIMIT 10
+
+
+```
+
+
+## JSON Rendering
+
+```json
+{
+  "head": {
+    "vars": [
+      "s",
+      "p",
+      "o"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.code"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://loinc.org/15074-8"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Coding.code"
+        },
+        "o": {
+          "type": "literal",
+          "value": "15074-8"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.code"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://loinc.org/15074-8"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Coding.display"
+        },
+        "o": {
+          "type": "literal",
+          "value": "Glucose [Moles/volume] in Blood"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.code"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://loinc.org/15074-8"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Coding.system"
+        },
+        "o": {
+          "type": "literal",
+          "value": "http://loinc.org"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.effectivePeriod.start"
+          },
+          "object": {
+            "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+            "type": "literal",
+            "value": "2013-04-02T08:30:10.000Z"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Period.start"
+        },
+        "o": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2013-04-02T08:30:10.000Z"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.identifier"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6323"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Identifier.system"
+        },
+        "o": {
+          "type": "literal",
+          "value": "http://www.bmc.nl/zorgportal/identifiers/observations"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.identifier"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6323"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Identifier.use"
+        },
+        "o": {
+          "type": "literal",
+          "value": "official"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.interpretation"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation/H"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Coding.code"
+        },
+        "o": {
+          "type": "literal",
+          "value": "H"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.interpretation"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation/H"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Coding.display"
+        },
+        "o": {
+          "type": "literal",
+          "value": "High"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.interpretation"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation/H"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Coding.system"
+        },
+        "o": {
+          "type": "literal",
+          "value": "<http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.performer"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Practitioner/f005"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Reference.display"
+        },
+        "o": {
+          "type": "literal",
+          "value": "A. Langeveld"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.performer"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Practitioner/f005"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Reference.reference"
+        },
+        "o": {
+          "type": "literal",
+          "value": "Practitioner/f005"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.high"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.2 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.code"
+        },
+        "o": {
+          "type": "literal",
+          "value": "mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.high"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.2 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.system"
+        },
+        "o": {
+          "type": "literal",
+          "value": "http://unitsofmeasure.org"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.high"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.2 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.unit"
+        },
+        "o": {
+          "type": "literal",
+          "value": "mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.high"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.2 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.value"
+        },
+        "o": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "6.2"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.low"
+          },
+          "object": {
+            "type": "literal",
+            "value": "3.1 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.code"
+        },
+        "o": {
+          "type": "literal",
+          "value": "mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.low"
+          },
+          "object": {
+            "type": "literal",
+            "value": "3.1 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.system"
+        },
+        "o": {
+          "type": "literal",
+          "value": "http://unitsofmeasure.org"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.low"
+          },
+          "object": {
+            "type": "literal",
+            "value": "3.1 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.unit"
+        },
+        "o": {
+          "type": "literal",
+          "value": "mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.referenceRange.low"
+          },
+          "object": {
+            "type": "literal",
+            "value": "3.1 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.value"
+        },
+        "o": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "3.1"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.subject"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Patient/f001"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Reference.display"
+        },
+        "o": {
+          "type": "literal",
+          "value": "P. van de Heuvel"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.subject"
+          },
+          "object": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Patient/f001"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Reference.reference"
+        },
+        "o": {
+          "type": "literal",
+          "value": "Patient/f001"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.valueQuantity"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.3 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.code"
+        },
+        "o": {
+          "type": "literal",
+          "value": "mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.valueQuantity"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.3 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.system"
+        },
+        "o": {
+          "type": "literal",
+          "value": "http://unitsofmeasure.org"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.valueQuantity"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.3 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.unit"
+        },
+        "o": {
+          "type": "literal",
+          "value": "mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "sid",
+          "subject": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation/f001"
+          },
+          "predicate": {
+            "type": "uri",
+            "value": "http://hl7.org/fhir/Observation.valueQuantity"
+          },
+          "object": {
+            "type": "literal",
+            "value": "6.3 mmol/l"
+          }
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Quantity.value"
+        },
+        "o": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#decimal",
+          "type": "literal",
+          "value": "6.3"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.code"
+        },
+        "o": {
+          "type": "uri",
+          "value": "http://loinc.org/15074-8"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.effectivePeriod.start"
+        },
+        "o": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2013-04-02T08:30:10.000Z"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.identifier"
+        },
+        "o": {
+          "type": "literal",
+          "value": "6323"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.interpretation"
+        },
+        "o": {
+          "type": "uri",
+          "value": "http://terminology.hl7.org/CodeSystem/v3-ObservationInterpretation/H"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.issued"
+        },
+        "o": {
+          "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+          "type": "literal",
+          "value": "2013-04-03T14:30:10.000Z"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.performer"
+        },
+        "o": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Practitioner/f005"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.referenceRange.high"
+        },
+        "o": {
+          "type": "literal",
+          "value": "6.2 mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.referenceRange.low"
+        },
+        "o": {
+          "type": "literal",
+          "value": "3.1 mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.status"
+        },
+        "o": {
+          "type": "literal",
+          "value": "final"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.subject"
+        },
+        "o": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Patient/f001"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation.valueQuantity"
+        },
+        "o": {
+          "type": "literal",
+          "value": "6.3 mmol/l"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Resource.id"
+        },
+        "o": {
+          "type": "literal",
+          "value": "f001"
+        }
+      },
+      {
+        "s": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation/f001"
+        },
+        "p": {
+          "type": "uri",
+          "value": "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+        },
+        "o": {
+          "type": "uri",
+          "value": "http://hl7.org/fhir/Observation"
+        }
+      }
+    ]
+  }
+}
+
 
 
 ```
