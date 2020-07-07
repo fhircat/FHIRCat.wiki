@@ -56,8 +56,31 @@
   fhir:Quantity.unit "mmol/l";
   fhir:Quantity.value 6.2 .
 
+```
 
+## SPARQL*
 
+```sparql
+
+PREFIX fhir: <http://hl7.org/fhir/>
+
+sSELECT * WHERE {
+
+<<?s fhir:Observation.code ?o>> fhir:Coding.display ?display .
+
+} LIMIT 10
+
+```
+
+```sparql
+PREFIX fhir: <http://hl7.org/fhir/>
+
+SELECT * WHERE {
+
+ BIND  (<<?s fhir:Observation.code ?o>> AS ?ms)
+ ?ms fhir:Coding.display ?display .
+
+} LIMIT 10
 
 
 ```
