@@ -86,7 +86,14 @@ SELECT * WHERE {
 ```
 
 
-## JSON Rendering
+## SPARQL/JSON Rendering
+
+```sparql
+
+SELECT * where { ?s ?p ?o }
+
+```
+
 
 ```json
 {
