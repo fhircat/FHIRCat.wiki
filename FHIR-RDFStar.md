@@ -87,7 +87,7 @@ select * where{
     "http://www.bmc.nl/zorgportal/identifiers/observations";
   fhir:Identifier.use "official" .
 
-<http://hl7.org/fhir/Observation/f001> fhir:Observation.code <http://loinc.org/15074-8>
+<http://hl7.org/fhir/Observation/f001> fhir:Observation.code <http://loinc.org/15074-8> .
 
 <http://loinc.org/15074-8>
   fhir:Coding.code "15074-8";
