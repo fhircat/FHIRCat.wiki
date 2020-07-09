@@ -22,11 +22,6 @@
 <<<http://hl7.org/fhir/Observation/f001> fhir:Observation.subject <http://hl7.org/fhir/Patient/f001>>>
   fhir:Reference.display "P. van de Heuvel";
   fhir:Reference.reference "Patient/f001" .
-# OR
-<http://hl7.org/fhir/Observation/f001> fhir:Observation.subject <http://hl7.org/fhir/Patient/f001> .
-<http://hl7.org/fhir/Patient/f001>
-  fhir:Reference.display "P. van de Heuvel";
-  fhir:Reference.reference "Patient/f001" .
 
 <<<http://hl7.org/fhir/Observation/f001> fhir:Observation.effectivePeriod _:genid-1da0071a14d34c83b89d1dae3cbcbe35-b02>>
   fhir:Period.start "2013-04-02T09:30:10+01:00"^^<http://www.w3.org/2001/XMLSchema#dateTime> .
@@ -98,6 +93,11 @@ select * where{
   fhir:Coding.system "http://loinc.org" .
 
 <<<http://hl7.org/fhir/Observation/f001> fhir:Observation.subject <http://hl7.org/fhir/Patient/f001>>>
+  fhir:Reference.display "P. van de Heuvel";
+  fhir:Reference.reference "Patient/f001" .
+# OR this?
+<http://hl7.org/fhir/Observation/f001> fhir:Observation.subject <http://hl7.org/fhir/Patient/f001> .
+<http://hl7.org/fhir/Patient/f001>
   fhir:Reference.display "P. van de Heuvel";
   fhir:Reference.reference "Patient/f001" .
 
