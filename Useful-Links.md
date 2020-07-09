@@ -11,6 +11,7 @@
 * https://rdf4j.org/documentation/programming/rdfstar/
 * https://douroucouli.wordpress.com/2019/07/11/proposed-strategy-for-semantics-in-rdf-and-property-graphs/
 * https://github.com/cmungall/owlstar
+* https://docs.google.com/document/d/1jtEZCDQ26R2YnqXr_XcPEgsC9yiWOFqWAR0B5TDFBnA/edit?usp=sharing
 
 ## Singleton Property and PaCE
 * https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4350149/#R11
