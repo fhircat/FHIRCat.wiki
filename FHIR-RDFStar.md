@@ -56,6 +56,20 @@
 
 ```
 
+```sparql
+
+PREFIX fhir: <http://hl7.org/fhir/>
+select * where{
+    
+   <<?s ?p ?o>> fhir:Coding.code ?code; 
+                fhir:Coding.system ?system;
+                fhir:Coding.display ?display .
+}
+
+
+```
+
+
 ## Observation Example with lifted values
 
 ```ttl
