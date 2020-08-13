@@ -9,8 +9,8 @@ Starts with org.hl7.fhir.core and produces jsonld_context_files
 * https://fhircat.org/fhir-r4/original/....context.jsonld  --> Current RDF generator for FHIR R4 content
 * https://fhircat.org/fhir-r5/original/....context.jsonld  --> Current RDF generator for FHIR R5 content
 
-* https://fhircat.org/fhir-r4/proposed/....context.jsonld  --> New RDF Proposal for FHIR R4 content
-* https://fhircat.org/fhir-r5/proposed/....context.jsonld  --> New RDF Proposal for FHIR R5 content
+* https://fhircat.org/fhir-r4/proposed/....context.jsonld  --> New RDF Proposal for FHIR R4 content  (Future)
+* https://fhircat.org/fhir-r5/proposed/....context.jsonld  --> New RDF Proposal for FHIR R5 content  (Future)
 
 ## Directories on AMIAPaper
 * data/fhir-r4/examples.json.zip
