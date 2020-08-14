@@ -3,6 +3,22 @@ Welcome to the FHIRCat wiki
 # Instructions
 ## How to build contexts for FHIR R4 and latest R5
 Starts with org.hl7.fhir.core and produces jsonld_context_files
+> git clone -b LDContextGenerator https://github.com/fhircat/org.hl7.fhir.core
+
+### Run test classes to generate LDContextFiles for R4 and R5 respectively
+https://github.com/fhircat/org.hl7.fhir.core/blob/LDContextGenerator/org.hl7.fhir.r4/src/test/java/org/hl7/fhir/r4/test/LDContextGeneratorTests.java
+https://github.com/fhircat/org.hl7.fhir.core/blob/LDContextGenerator/org.hl7.fhir.r5/src/test/java/org/hl7/fhir/r5/test/LDContextGeneratorTests.java
+
+Generated files should be located in ~/LDContexts/
+
+## Change to FHIR version to load correct package? 
+https://github.com/fhircat/org.hl7.fhir.core/blob/LDContextGenerator/org.hl7.fhir.r4/src/main/java/org/hl7/fhir/r4/test/utils/TestingUtilities.java
+
+> pcm.loadPackage("hl7.fhir.r4.core", "4.0.1")
+
+https://github.com/fhircat/org.hl7.fhir.core/blob/LDContextGenerator/org.hl7.fhir.r5/src/main/java/org/hl7/fhir/r5/test/utils/TestingUtilities.java
+
+> return context("4.4.0");
 
 ## How to install contexts on the https://fhircat.org/ server
 
