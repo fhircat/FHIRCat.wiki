@@ -23,10 +23,12 @@ https://github.com/fhircat/org.hl7.fhir.core/blob/LDContextGenerator/org.hl7.fhi
 ## How to install contexts on the https://fhircat.org/ server
 
 Clone (or pull) from github repo: https://github.com/fhircat/jsonld_context_files
+The github repo is cloned in `/datadrive/temp/jsonld_context_files/`
 
 #### Original 
 
-copy the contents to `/var/www/html/fhir-r4/original/contexts` and `/var/www/html/fhir-r5/original/contexts`
+symlink `/datadrive/temp/jsonld_context_files/contextFiles/r4` to `/var/www/html/fhir-r4/original/contexts`
+symlink `/datadrive/temp/jsonld_context_files/contextFiles/r5` to `/var/www/html/fhir-r5/original/contexts`
 
 * https://fhircat.org/fhir-r4/original/....context.jsonld  --> Current RDF generator for FHIR R4 content
 * https://fhircat.org/fhir-r5/original/....context.jsonld  --> Current RDF generator for FHIR R5 content
